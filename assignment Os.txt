@@ -1,0 +1,19 @@
+Exercise 1
+
+This program creates a new process using the fork() system call. After fork(), there are two processes: the parent and the child. fork() returns 0 in the child and the child's PID in the parent, so the if statement is used to print a different message from each one. If fork() fails, it prints "Fork failed!". Each process prints its own PID using getpid().
+
+Exercise 5
+
+This exercise has two files. file1.c defines the function hello() which prints "Hello from file1!". file2.c only declares hello() and calls it from main(). When we compile both files together, the linker connects the call in file2.c to the function in file1.c, and we get one executable program that prints "Hello from file1!". If we change the message in file1.c and recompile, the output changes. If we rename the function in file1.c, the linking fails with an "undefined reference to hello" error.
+
+Exercise 6
+
+This is a simple program that prints "This is a simple program." We compile it and then use the ldd command to see which shared libraries it needs when it runs. The libraries are linux-vdso.so.1 (provided by the kernel), libc.so.6 (the C library that has printf), and ld-linux-x86-64.so.2 (the dynamic loader that loads the other libraries).
+
+Explain what is the job of the Linker.
+
+The linker combines the object files and libraries into one executable file, and connects each function call to its definition.
+
+Explain what is the job of the Loader.
+
+The loader loads the executable file from the disk into memory, loads the shared libraries it needs, and starts the program.

@@ -1,0 +1,16 @@
+CC = gcc
+CFLAGS = -Wall
+TARGET = lab5
+
+all: $(TARGET)
+
+$(TARGET): lab5.c
+	$(CC) $(CFLAGS) lab5.c -o $(TARGET)
+
+run: $(TARGET)
+	./$(TARGET)
+
+clean:
+	rm -f $(TARGET)
+
+.PHONY: all run clean
